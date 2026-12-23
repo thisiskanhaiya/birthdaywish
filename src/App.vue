@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, nextTick, ref } from "vue";
    
 import Sadhana from "./blogs/Sadhana.vue";
 import Focus from "./blogs/Focus.vue";
@@ -10,6 +10,7 @@ import ThreeThings from "./blogs/ThreeThings.vue";
 
 const activeBlog = ref(null);
 const category = ref("All");
+const showWorldRules = ref(false);
 
 /*
 |--------------------------------------------------------------------------
@@ -190,11 +191,36 @@ function openBlog(blog) {
 
 function goHome() {
   activeBlog.value = null;
+  showWorldRules.value = false;
 
   window.scrollTo({
     top: 0,
     behavior: "smooth",
   });
+}
+
+function toggleWorldRules() {
+  showWorldRules.value = !showWorldRules.value;
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}
+
+function openWorldRules() {
+  showWorldRules.value = true;
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}
+
+async function backToBlogs() {
+  showWorldRules.value = false;
+  await nextTick();
+  explore();
 }
 
 function explore() {
@@ -227,8 +253,8 @@ function selectCategory(item) {
           type="button"
           @click="goHome"
         >
-          little.log
-          <span>♡</span>
+          kanhaiya’s <span class="logo-world">world</span>
+          <span class="logo-spark">✦</span>
         </button>
 
 
@@ -254,7 +280,7 @@ function selectCategory(item) {
       </header>
 
 
-      <main>
+      <main v-if="!showWorldRules">
 
         <!-- ==================================================
              HERO
@@ -269,26 +295,32 @@ function selectCategory(item) {
             </span>
 
             <h1>
-              Same scroll.
-
-              <em>
-                New perspective.
-              </em>
+              Welcome to
+              <em>Kanhaiya’s World.</em>
             </h1>
 
             <p>
-              Small relatable reads for builders,
-              overthinkers, dreamers and people who
-              occasionally find life inside code.
+              No hustle culture, no show-off—just peaceful thoughts, chai-time
+              reflections, and living life so there are zero regrets at the end.
             </p>
 
-            <button
-              class="primary-btn"
-              @click="explore"
-            >
-              Explore blogs
-              <span>→</span>
-            </button>
+            <div class="hero-actions">
+              <button
+                class="primary-btn"
+                type="button"
+                @click="explore"
+              >
+                Explore blogs
+                <span>→</span>
+              </button>
+              <button
+                class="secondary-btn"
+                type="button"
+                @click="openWorldRules"
+              >
+                Vibe Check / Ping Me 🎟️
+              </button>
+            </div>
 
           </div>
 
@@ -310,7 +342,16 @@ function selectCategory(item) {
 
             <!-- NOTE -->
 
-            <div class="hero-note">
+            <div
+              class="hero-note desk-interactive"
+              role="button"
+              tabindex="0"
+              aria-label="Read today's featured blog"
+              data-tooltip="A little thought for today"
+              @click="openBlog(featuredBlog)"
+              @keydown.enter.prevent="openBlog(featuredBlog)"
+              @keydown.space.prevent="openBlog(featuredBlog)"
+            >
 
               <span>♡</span>
 
@@ -326,7 +367,16 @@ function selectCategory(item) {
 
             <!-- PLANT -->
 
-            <div class="plant">
+            <div
+              class="plant desk-interactive"
+              role="button"
+              tabindex="0"
+              aria-label="Explore Growth blogs"
+              data-tooltip="Grow at your own pace · Growth"
+              @click="selectCategory('Growth')"
+              @keydown.enter.prevent="selectCategory('Growth')"
+              @keydown.space.prevent="selectCategory('Growth')"
+            >
 
               <div class="leaf leaf-left"></div>
               <div class="leaf leaf-right"></div>
@@ -339,7 +389,16 @@ function selectCategory(item) {
 
             <!-- CHARACTER -->
 
-            <div class="character">
+            <div
+              class="character desk-interactive"
+              role="button"
+              tabindex="0"
+              aria-label="Meet Kanhaiya"
+              data-tooltip="That’s me! Get to know Kanhaiya"
+              @click="openWorldRules"
+              @keydown.enter.prevent="openWorldRules"
+              @keydown.space.prevent="openWorldRules"
+            >
 
               <div class="hair-back"></div>
 
@@ -370,7 +429,16 @@ function selectCategory(item) {
 
             <!-- LAPTOP -->
 
-            <div class="cute-laptop">
+            <div
+              class="cute-laptop desk-interactive"
+              role="button"
+              tabindex="0"
+              aria-label="Explore Tech blogs"
+              data-tooltip="Curious about code? · Tech"
+              @click="selectCategory('Tech')"
+              @keydown.enter.prevent="selectCategory('Tech')"
+              @keydown.space.prevent="selectCategory('Tech')"
+            >
               <span class="laptop-heart">
                 ♡
               </span>
@@ -379,7 +447,16 @@ function selectCategory(item) {
 
             <!-- CAT -->
 
-            <div class="cat">
+            <div
+              class="cat desk-interactive"
+              role="button"
+              tabindex="0"
+              aria-label="Explore Life blogs"
+              data-tooltip="Little lessons from life · Life"
+              @click="selectCategory('Life')"
+              @keydown.enter.prevent="selectCategory('Life')"
+              @keydown.space.prevent="selectCategory('Life')"
+            >
 
               <span class="cat-ear ear-one"></span>
               <span class="cat-ear ear-two"></span>
@@ -610,14 +687,14 @@ function selectCategory(item) {
 
           <span class="tape"></span>
 
-          <small>
-            DAILY REMINDER
-          </small>
+          <small>KANHAIYA'S VIBE</small>
 
           <p>
-            “You don't have to do everything today.<br />
-            Just move something meaningful forward.”
+            “हे public garden नाहीये, my personal world! Live slow, protect
+            your peace, and keep your secret recipes to yourself. 🌿✨”
           </p>
+
+          <span class="reminder-signature">— Kanhaiya</span>
 
           <span class="reminder-heart">
             ♡
@@ -690,6 +767,7 @@ function selectCategory(item) {
           <div
             v-if="filteredBlogs.length"
             class="thought-list"
+            :key="category"
           >
 
             <article
@@ -819,7 +897,7 @@ function selectCategory(item) {
 
         <!-- PAPER NOTE -->
 
-        <section class="paper-note">
+        <footer class="paper-note">
 
           <span class="paperclip">
             ♡
@@ -830,8 +908,74 @@ function selectCategory(item) {
             brighter days.
           </p>
 
-        </section>
+          <a
+            class="whatsapp-pill whatsapp-pill-footer"
+            href="https://wa.me/917218174567?text=Hey%20Kanhaiya!%20Just%20visited%20your%20world%20%E2%9C%A6%20Wavelength%20matched!"
+            target="_blank"
+            rel="noopener"
+          >
+            Ping Kanhaiya on WhatsApp 💬
+          </a>
 
+        </footer>
+
+      </main>
+
+      <main v-else class="about-view world-rules-view">
+        <div class="world-rules-layout">
+          <section class="world-entry-card">
+            <header class="world-rules-heading">
+              <span class="about-kicker">PERSONAL SPACE · ENTRY PASS REQUIRED</span>
+              <h1>Entry Pass: Kanhaiya’s World 🎟️</h1>
+              <span class="about-signoff">Just good wavelengths. ✦</span>
+            </header>
+
+            <div class="world-rules-copy">
+              <p>
+                This is our personal world. तुम्ही pn तुमचं स्वतःचं World बनवा
+                (go build your own cool world..., yaar!).
+              </p>
+              <p>
+                At the end of the day, लाइफ में सिर्फ शांति, respect, trust, और
+                थोड़ी सी masti चाहिए। Life should feel like a great place to
+                live—ताकि last में कोई regret न रहे! If we can’t create a
+                peaceful, respectful vibe like that, तो भाई जंगल में आदिमानव
+                (Adimanav) बनकर रहना ही बेहतर है!
+              </p>
+              <p>
+                Explore your own creativity, dosti रखो, पर अपना 'secret recipe'
+                अपने पास ही रखो—let others simply taste the magic without
+                knowing the masala. If our wavelengths match, ping me directly...😉
+              </p>
+            </div>
+          </section>
+
+          <section class="world-about-card">
+            <span class="about-kicker">THE CURIOUS-VISITOR CORNER</span>
+            <h2>A Little About Me (If You're Curious)</h2>
+            <p>
+              I’m Kanhaiya—just someone who believes life isn’t a race to prove
+              anything. I love slow mornings, honest conversations, good humor,
+              and making sure every day feels meaningful so there are zero
+              regrets at the finish line.
+            </p>
+            
+          </section>
+
+          <div class="world-rules-actions">
+            <a
+              class="whatsapp-button"
+              href="https://wa.me/917218174567?text=Hey%20Kanhaiya!%20Just%20visited%20your%20world%20%E2%9C%A6%20Wavelength%20matched!"
+              target="_blank"
+              rel="noopener"
+            >
+              Ping Kanhaiya on WhatsApp 💬
+            </a>
+            <button class="about-home-btn" type="button" @click="backToBlogs">
+              Back to My Thoughts <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
       </main>
 
 
@@ -840,7 +984,7 @@ function selectCategory(item) {
       <nav class="mobile-tabs">
 
         <button
-          class="active"
+          :class="{ active: !showWorldRules }"
           @click="goHome"
         >
           <span>⌂</span>
@@ -857,9 +1001,13 @@ function selectCategory(item) {
           Saved
         </button>
 
-        <button>
+        <button
+          :class="{ active: showWorldRules }"
+          :aria-pressed="showWorldRules"
+          @click="toggleWorldRules"
+        >
           <span>☺</span>
-          Profile
+          My World
         </button>
 
       </nav>
@@ -874,6 +1022,7 @@ function selectCategory(item) {
     <component
       v-else
       :is="activeBlog.component"
+      :key="activeBlog.id"
       @back="goHome"
     />
 
