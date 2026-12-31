@@ -1,0 +1,4 @@
+project_id = "kanhaiyas-world"
+
+[functions.submit]
+verify_jwt = false
