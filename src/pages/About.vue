@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import Icon from '../components/AppIcon.vue'
 import GardenArt from '../components/GardenArt.vue'
+import { MessageCircle } from 'lucide-vue-next'
+
+const whatsappMessage =
+  'Hey Kanhaiya! Just visited your little world, and I think our wavelengths matched! Thought I’d leave a little hello. 🌷'
+const whatsappUrl = `https://wa.me/919552513980?text=${encodeURIComponent(whatsappMessage)}`
 </script>
 <template>
   <div class="page-wrap inner-page">
     <section class="about-intro">
       <div>
         <span class="eyebrow">THE HUMAN BEHIND THIS LITTLE PLACE</span>
-        <h1>Hi, I’m Kanhaiya.<br /><em style="color: #869477">Still figuring it out.</em></h1>
+        <h1>Hi, I’m Kanhaiya.<br /><em style="color: var(--accent)">Still figuring it out.</em></h1>
         <p>
           I like technology. I like stories. And I really like the moments where the two meet and
           make something feel a little more human.
@@ -66,9 +71,16 @@ import GardenArt from '../components/GardenArt.vue'
     </div>
     <div class="about-bottom">
       <p>“No hustle culture. No show-off. Just a little room to be human.”</p>
-      <RouterLink to="/join" class="button secondary"
-        >Leave a little hello <Icon name="mail" :size="17"
-      /></RouterLink>
+      <a
+        :href="whatsappUrl"
+        class="button secondary"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Leave a little hello on WhatsApp (opens in a new tab)"
+      >
+        Leave a little hello on WhatsApp
+        <MessageCircle :size="17" :stroke-width="1.6" aria-hidden="true" />
+      </a>
     </div>
   </div>
 </template>

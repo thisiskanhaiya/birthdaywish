@@ -13,7 +13,7 @@ defineProps<{ kind: string }>()
           stroke="#ada48c"
         />
         <ellipse cx="149" cy="82" rx="34" ry="5" fill="#bca180" />
-        <path d="M79 127v-23m0 13-10-8m10 1 8-12" stroke="#899574" />
+        <path d="M79 127v-23m0 13-10-8m10 1 8-12" stroke="#998ba7" />
         <path d="m211 55 3-7 2 7 7 3-7 2-2 7-3-7-7-2Z" fill="#d6c17f" stroke="none" />
       </g>
       <g v-else-if="kind === 'code'" stroke="#7e7b87" stroke-width="1.6">
@@ -27,11 +27,11 @@ defineProps<{ kind: string }>()
         <path d="m91 124-16 12c-3 5 5 7 9 7h136c7 0 11-4 7-7l-17-12Z" fill="#e9e2d3" />
         <path
           d="M212 102c12-19 25-19 27-4-16 0-22 10-23 24m0-15c-14-17-19-5-4 3"
-          stroke="#879672"
+          stroke="#998ba9"
         />
         <path d="M212 121h19l-3 18h-13Z" fill="#c5b1bc" />
       </g>
-      <g v-else-if="kind === 'flowers'" stroke="#82906f" stroke-width="1.5">
+      <g v-else-if="kind === 'flowers'" stroke="#9386a2" stroke-width="1.5">
         <path d="M151 137V67m-5 65-28-46m39 47 27-54m-31 36 23-12m-29 3-22-4" />
         <g fill="#ccb4cb" stroke="#9c819e">
           <path d="M151 74c-30-1-22-30-12-19l9 6 7-17 9 14 9-4c15 17-6 27-22 20Z" />
@@ -45,10 +45,10 @@ defineProps<{ kind: string }>()
         <path d="m129 119 9 32h32l9-32Z" fill="#e7d7c0" stroke="#af9b80" />
         <path d="m90 50 3-6 3 6 6 3-6 2-3 7-3-7-6-2Z" fill="#ded099" stroke="none" />
       </g>
-      <g v-else stroke="#849474" stroke-width="1.7">
+      <g v-else stroke="#978aa5" stroke-width="1.7">
         <path
           d="M150 126V69m0 33c-35 2-48-28-40-30 27-4 40 17 40 30Zm0-15c3-35 41-44 43-35-2 27-29 39-43 35Z"
-          fill="#c2cdae"
+          fill="#cfc5db"
         />
         <path d="m127 125 8 25h31l8-25Z" fill="#dec8ad" stroke="#aa9476" />
         <path d="m108 48 2-7 3 7 7 2-7 3-3 7-2-7-7-3Z" fill="#dbc88a" stroke="none" />

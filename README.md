@@ -152,6 +152,6 @@ tests/            Validation boundaries and editable-content integrity checks
 
 ## Design and interaction notes
 
-The references informed simple navigation and a life-meets-technology perspective, not a cloned layout. Warm cream paper, sage-green ink, lavender roofs, handwritten notes, and original botanical drawings give this site its own identity. The tiny companion is Pip. The surprise button cycles encouraging notes without fabricating any data. Subtle twinkles, entrance transitions, and floating motion respect `prefers-reduced-motion`.
+The references informed simple navigation and a life-meets-technology perspective, not a cloned layout. Warm cream paper, plum ink, soft lavender accents and roofs, handwritten notes, and original botanical drawings give this site its own identity. The tiny companion is Pip. The surprise button cycles encouraging notes without fabricating any data. Subtle twinkles, entrance transitions, and floating motion respect `prefers-reduced-motion`.
 
 The mobile drawer, surprise dialog, form controls, world-map buttons, and reading links support keyboard use. Focus is contained in overlays, restored on close, and moved to main content on navigation. Page-level search and mood filters include useful empty states. Sharing copies the real current world URL and offers the URL as a fallback when clipboard access is unavailable.

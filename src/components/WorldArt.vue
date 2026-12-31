@@ -26,7 +26,7 @@ defineProps<{ id: string; mood: string }>()
           d="M99 72v12m-6-6h12m233 60v12m-6-6h12M204 29v10m-5-5h10M134 44v8m-4-4h8M354 73v8m-4-4h8"
         />
       </g>
-      <ellipse cx="219" cy="214" rx="131" ry="18" fill="#c2c8b0" stroke="#98a080" />
+      <ellipse cx="219" cy="214" rx="131" ry="18" fill="#cbc2d4" stroke="#a497b2" />
       <path d="M151 199V106l70-44 70 44v96Z" fill="#ece3d0" stroke="#8b7c76" stroke-width="1.5" />
       <path
         d="m139 111 81-59 82 59-11 9-71-50-71 50Z"
@@ -34,7 +34,7 @@ defineProps<{ id: string; mood: string }>()
         stroke="#887b9c"
         stroke-width="1.5"
       />
-      <path d="M202 201v-37c0-24 37-24 37 0v37" fill="#a8ae93" stroke="#848971" />
+      <path d="M202 201v-37c0-24 37-24 37 0v37" fill="#b2a7bd" stroke="#8e819c" />
       <path d="M166 121h24v34h-24Zm85 0h24v34h-24Z" fill="#dfce92" stroke="#9c8c6f" />
       <path d="M178 121v34m-12-17h24m73-17v34m-12-17h24" stroke="#9c8c6f" />
       <path d="M165 173h25v20h-25Zm86 0h25v20h-25Z" fill="#d5c9b6" stroke="#a1947c" />
@@ -53,8 +53,8 @@ defineProps<{ id: string; mood: string }>()
       />
       <path
         d="M105 183c-28-6-20-34-5-32-12-23 15-37 26-18 25-3 30 27 10 33 15 17-10 27-20 19Z"
-        fill="#b4bda2"
-        stroke="#929e80"
+        fill="#c0b5cb"
+        stroke="#a195ae"
       />
       <path
         d="M308 171c-16-14 0-38 15-29 15-10 29 13 14 22 8 18-18 22-29 7Z"
@@ -88,11 +88,11 @@ defineProps<{ id: string; mood: string }>()
       <path d="M164 183V98l54-35 58 35v86Z" fill="#e1c7b2" stroke="#aa8d7b" stroke-width="1.5" />
       <path
         d="m152 101 66-48 71 48-10 8-61-41-57 41Z"
-        fill="#acb69a"
-        stroke="#899877"
+        fill="#b9aec4"
+        stroke="#9b8ea9"
         stroke-width="1.5"
       />
-      <path d="M200 183v-40c0-23 30-23 30 0v40Z" fill="#c7d1b2" stroke="#859576" />
+      <path d="M200 183v-40c0-23 30-23 30 0v40Z" fill="#d3c9df" stroke="#988ba5" />
       <path d="M175 113h18v22h-18Zm64 0h22v22h-22Z" fill="#f2e3ae" stroke="#a99b7e" />
       <path d="M184 113v22m-9-11h18m57-11v22m-11-11h22" stroke="#a99b7e" />
       <path d="M189 87h57v16h-57Z" fill="#f6edda" stroke="#b3a183" />
